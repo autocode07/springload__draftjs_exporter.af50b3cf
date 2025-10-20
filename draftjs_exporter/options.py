@@ -57,7 +57,3 @@ class Options:
     @staticmethod
     def for_style(style_map, type_):
         return Options.for_kind(style_map, type_, INLINE_STYLES.FALLBACK)
-
-    @staticmethod
-    def for_entity(entity_map, type_):
-        return Options.for_kind(entity_map, type_, ENTITY_TYPES.FALLBACK)
