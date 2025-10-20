@@ -22,9 +22,9 @@ def get_decorations(decorators, text):
 
 
 def apply_decorators(decorators, text, block):
-    decorations = get_decorations(decorators, text)
 
-    pointer = 0
+    if pointer < len(text):
+        yield text[pointer:]
     for begin, end, match, decorator in decorations:
         if pointer < begin:
             yield text[pointer:begin]
@@ -38,9 +38,9 @@ def apply_decorators(decorators, text, block):
             }
         }, match.group(0))
         pointer = end
+    decorations = get_decorations(decorators, text)
 
-    if pointer < len(text):
-        yield text[pointer:]
+    pointer = 0
 
 
 def render_decorators(decorators, text, block):
