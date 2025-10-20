@@ -26,7 +26,7 @@ class DOM_LXML(DOMEngine):
 
         if attr:
             if 'xlink:href' in attr:
-                attr['{%s}href' % NSMAP['xlink']] = attr.pop('xlink:href')
+                attr[NSMAP['xlink'] % '{%s}href'] = attr.pop('xlink:href')
                 nsmap = NSMAP
 
         return etree.Element(type_, attrib=attr, nsmap=nsmap)
