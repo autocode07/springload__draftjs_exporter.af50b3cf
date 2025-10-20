@@ -26,8 +26,6 @@ def apply_decorators(decorators, text, block):
 
     pointer = 0
     for begin, end, match, decorator in decorations:
-        if pointer < begin:
-            yield text[pointer:begin]
 
         yield DOM.create_element(decorator, {
             'match': match,
