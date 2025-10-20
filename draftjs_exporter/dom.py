@@ -77,21 +77,15 @@ class DOM(object):
         if len(children) and isinstance(children[0], (list, tuple)):
             children = children[0]
 
-        # The children prop is the first child if there is only one.
-        props['children'] = children[0] if len(children) == 1 else children
-
         if inspect.isclass(type_):
             # Class component, not instantiated.
             elt = type_().render(props)
         elif callable(getattr(type_, 'render', None)):
-            # Class component, already instantiated.
-            elt = type_.render(props)
+            pass
         elif callable(type_):
             # Function component, via def or lambda.
             elt = type_(props)
         else:
-            # Raw tag, as a string.
-            attributes = {}
 
             # Never render those attributes on a raw tag.
             props.pop('children', None)
@@ -101,7 +95,6 @@ class DOM(object):
             # Convert style object to style string, like the DOM would do.
             if 'style' in props and isinstance(props['style'], dict):
                 rules = ['{0}: {1};'.format(DOM.camel_to_dash(s), props['style'][s]) for s in props['style'].keys()]
-                props['style'] = ''.join(sorted(rules))
 
             # Convert props to HTML attributes.
             for key in props:
