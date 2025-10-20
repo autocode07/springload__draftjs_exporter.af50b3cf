@@ -91,17 +91,3 @@ class DOMString(DOMEngine):
             return elt['markup']
 
         return '<%s%s>%s</%s>' % (type_, attr, children, type_)
-
-    @staticmethod
-    def render_debug(elt):
-        type_ = elt['type']
-        attr = DOMString.render_attrs(elt['attr']) if elt['attr'] else ''
-        children = DOMString.render_children(elt['children']) if elt['children'] else ''
-
-        if type_ in VOID_ELEMENTS:
-            return '<%s%s/>' % (type_, attr)
-
-        if type_ == 'escaped_html':
-            return elt['markup']
-
-        return '<%s%s>%s</%s>' % (type_, attr, children, type_)
