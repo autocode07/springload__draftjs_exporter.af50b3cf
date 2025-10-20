@@ -119,8 +119,9 @@ class HTML:
         return text_commands + style_commands + entity_commands
 
     def build_style_commands(self, block):
-        ranges = block['inlineStyleRanges']
-        return Command.from_ranges(ranges, 'inline_style', 'style')
+        """TODO: Implement this function"""
+        ranges = block.get('inlineStyleRanges', [])
+        return Command.from_ranges(ranges, 'style', 'style')
 
     def build_entity_commands(self, block):
         ranges = block['entityRanges']
