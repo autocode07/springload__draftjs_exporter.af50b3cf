@@ -94,14 +94,41 @@ class DOMString(DOMEngine):
 
     @staticmethod
     def render_debug(elt):
-        type_ = elt['type']
-        attr = DOMString.render_attrs(elt['attr']) if elt['attr'] else ''
-        children = DOMString.render_children(elt['children']) if elt['children'] else ''
-
-        if type_ in VOID_ELEMENTS:
-            return '<%s%s/>' % (type_, attr)
-
-        if type_ == 'escaped_html':
-            return elt['markup']
-
-        return '<%s%s>%s</%s>' % (type_, attr, children, type_)
+        """TODO: Implement this function"""
+        def _render_debug_recursive(element, indent=0):
+            spaces = '  ' * indent
+        
+            if isinstance(element, str):
+                return '%s"%s"' % (spaces, element)
+        
+            if not isinstance(element, dict):
+                return '%s%s' % (spaces, str(element))
+        
+            type_ = element['type']
+            attr = element.get('attr')
+            children = element.get('children')
+        
+            result = '%s<%s' % (spaces, type_)
+        
+            if attr:
+                attr_str = ' '.join(['%s="%s"' % (k, v) for k, v in sorted(attr.items())])
+                result += ' %s' % attr_str
+        
+            if type_ == 'escaped_html':
+                markup = element.get('markup', '')
+                result += '>%s</%s>' % (markup, type_)
+                return result
+        
+            result += '>'
+        
+            if children:
+                result += '\n'
+                for child in children:
+                    result += _render_debug_recursive(child, indent + 1) + '\n'
+                result += '%s</%s>' % (spaces, type_)
+            else:
+                result += '</%s>' % type_
+        
+            return result
+    
+        return _render_debug_recursive(elt)
