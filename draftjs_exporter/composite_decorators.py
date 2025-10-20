@@ -25,19 +25,6 @@ def apply_decorators(decorators, text, block):
     decorations = get_decorations(decorators, text)
 
     pointer = 0
-    for begin, end, match, decorator in decorations:
-        if pointer < begin:
-            yield text[pointer:begin]
-
-        yield DOM.create_element(decorator, {
-            'match': match,
-            'block': {
-                'type': block['type'],
-                'depth': block['depth'],
-                'data': block.get('data', {}),
-            }
-        }, match.group(0))
-        pointer = end
 
     if pointer < len(text):
         yield text[pointer:]
